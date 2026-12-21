@@ -1,0 +1,89 @@
+# Конфигурация Wave2D, сконвертированная из старых .inp-файлов
+# (coll/damp/dens/magn/plasma/w2front/w2grid/w2source.inp).
+# Порядок ключей внутри секций важен: Fortran читает .inp позиционно.
+
+[work]
+name = 'ES_Wave2D_inp'
+description = 'ES-расчёт FT-2 из старого набора .inp (freq=64 GHz, AntType=3 Spher.Front, Mmax=168, Nr=1689)'
+
+[w2grid]
+Nr = 1689           # number of radial points
+nphi1 = 0           # integer start toroidal wavenumber (Ntor1 = nphi1/R)
+nphi2 = 0           # integer final toroidal wavenumber (Ntor2 = nphi2/R)
+nphistep = 1        # integer step for toroidal mode number
+Mmax = 168          # maximum poloidal mode number
+Mspow_excess = 0    # Msmax = Msmax_min_permissible * 2**Mspow_excess
+Pinterv = 2         # number of traced time intervals
+
+[w2source]
+AntType = 3         # 0-Sngl.Mode, 1-Grill, 2-Strap, 3-Spher.Front, 4-Gaus.Beam, 5-File, 6-BasicSet, 7-Imped
+Pinp = 1            # Pinp(kW)
+
+[w2front]
+Xf = 16.0                   # Xf(cm) - distance from the minor axis to the focus
+Yf = 2.0                    # Yf(cm) - distance from the equatorial plane to the focus
+kap0 = 0.0                  # kap0(deg) - beam axis elevation angle (between Pointing vector and e_R ort)
+dkap = 5.0                  # dkap(deg) - angular half-width of the beam
+beam_polarization = 'Epol'  # CHARACTER beam polarization (Epol or Etor)
+beam_divergence = 'converg' # CHARACTER beam divergence (converg or diverg)
+
+[plasma]
+R0 = 55.0                   # R0(cm) - major radius (R0=0 for cylinder geometry)
+a0 = 8.0                    # a0(cm) - minor radius
+SOL = 0.0                   # SOL(cm) - SOL width; a0-sol = al
+Delx = 0.0                  # Delx(cm) - Shafranov shift at the axis
+lamw = 1.0                  # lamw - ellipticity of the last flux surface (lamw>=1)
+gamw = 0.0                  # gamw - triangularity of the last flux surface (0<=gamw<=1)
+freq = 64.0                 # frequency (GHz)
+number_of_ion_species = 1   # integer number of ion species
+list_of_ions = [1, 1]       # integer ion mass, ion charge
+
+[magn]
+Bvac0 = -22.0               # Bvac0(kGs) - vacuum toroidal magnetic field at R=R0 (+ along phi)
+Nipnt = 201                 # Nipnt - Number of data points with Ipn values to be fitted
+BpDet = 'CURR'              # BpDet - CURR: jp(r)->Bpol(r) or NONE: Bpol=Ip=0
+clabel = ':CURR'            # label for options
+Ipl = -32.0                 # Ip(kA) - toroidal plasma current (+ along phi)
+rjl = 0.0                   # rjl=jpl/jp0 (jpl=jp(al), jp0=jp(0) - limiter and axis current densities)
+pjp1 = 2.0                  # pjp1 | powers determining jp(rho) profile at 0 <= rho <= al
+pjp2 = 1.5                  # pjp2 | jp=(jp0-jpl)*(1-(rho/al)^pjp1)^pjp2+jpl
+ljp1 = 1.0                  # ljp(cm) - jp(rho) decay length at al < rho <= a0: jp=jpl*exp((al-rho)/ljp)
+
+[dens]
+DensProfType = 'PARAB'      # density profile type (PARAB or GAUSS or SPLIN)
+de0 = 31.4                  # ne0(10^12 cm^-3) - density at the axis    (rho = 0)
+del = 0.01                  # nel(10^12 cm^-3) - density at the limiter (rho = al = a0-sol)
+pde1 = 1.7                  # pne1 | powers determining ne(rho) profile at 0 <= rho <= al
+pde2 = 0.93                 # pne2 | ne=(ne0-nel)*(1-(rho/al)^pne1)^pne2+nel
+lde1 = 1.0                  # lne(cm) - ne(rho) decay length at al < rho <= a0: ne=nel*exp((al-rho)/lne)
+de0flc = 0.0                # density fluctuations max amplitude (10^12 cm^-3)
+phiflc1 = 0.0               # density fluctuations phase at central position (degree)
+lamflc1 = 1.0               # density fluctuations wave length (cm)
+x0flc1 = 0.0                # density fluctuations central position (cm) (measured from plasma boundary)
+dxflc1 = 1.0                # density fluctuations region width (cm)
+
+[coll]
+CollModel = 3               # integer CollModel (0 - None, 1 - Effective, 2 - Model Constant, 3 - Model Function)
+CRconst = 0.0001            # CRconst - model constant collision rate (used only if CollModel >= 2)
+CollAtUHR = true            # boost collisions at UHR (this and following values are used only if CollModel == 3)
+CRuhr = 0.0019              # CRuhr - collision rate at UHR
+CWuhr = 0.005               # CWuhr - UHR boost region relative width
+CollAtLHR = false           # boost collisions at LHR
+CRlhr = 0.01                # CRlhr - collision rate at LHR
+CWlhr = 0.05                # CWlhr - LHR boost region relative width
+CollAtECR = false           # boost collisions at ECR
+CRecr = 0.01                # CRecr - collision rate at ECR
+CWecr = 0.05                # CWecr - ECR boost region relative width
+CollAtICR = false           # boost collisions at ICR
+CRicr = 0.01                # CRicr - collision rate at ICR(s)
+CWicr = 0.05                # CWicr - ICR boost region relative width
+
+[damp]
+DampLayerPresent = false    # logical - is damping layer present?
+kappa0 = 0.7                # damping rate at the center of damping layer
+psi0dmp = 1.0               # psi coordinate of damping layer central position
+psidmp_hwid = 0.2727        # damping layer half-width along psi
+psidmp_edge = 0.2727        # damping layer edge width along psi
+tet0dmp1 = -90.0            # tet coordinate of damping layer central position (deg)
+tetdmp1_hwid = 312.0        # damping layer half-width along tet (deg)
+tetdmp1_edge = 312.0        # damping layer edge width along tet (deg)
